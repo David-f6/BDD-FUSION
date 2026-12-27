@@ -1,0 +1,7 @@
+# Bases SQLite : elles contiennent des notes personnelles
+*.db
+*.sqlite*
+
+# Python
+__pycache__/
+.venv/
