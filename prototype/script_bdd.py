@@ -17,6 +17,7 @@ def merge_databases(db1_path, db2_path, merged_db_path):
     cursor_source = conn_source.cursor()
     cursor_source.execute("SELECT name FROM sqlite_master WHERE type='table';")
     tables = [row[0] for row in cursor_source.fetchall()]
+    cursor_merged.execute("ATTACH DATABASE ? AS db2;", (db2_path,))
     for table in tables:
         cursor_source.execute(f"PRAGMA table_info({table});")
         columns = [row[1] for row in cursor_source.fetchall()]
@@ -26,10 +27,9 @@ def merge_databases(db1_path, db2_path, merged_db_path):
         INSERT OR IGNORE INTO {table} ({columns_list})
         SELECT {columns_list} FROM db2.{table};
         """
-        cursor_merged.execute("ATTACH DATABASE ? AS db2;", (db2_path,))
         cursor_merged.execute(query)
-        cursor_merged.execute("DETACH DATABASE db2;")
     conn_merged.commit()
+    cursor_merged.execute("DETACH DATABASE db2;")
     conn_merged.close()
     conn_source.close()
 

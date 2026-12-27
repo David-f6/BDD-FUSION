@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusionner deux sauvegardes JW Library</title>
+<meta name="description" content="Réunit les notes, surlignages et marque-pages de deux sauvegardes JW Library, directement dans le navigateur.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Deux sauvegardes, <mark>une seule</mark> bibliothèque</h1>
+    <p>Réunis les notes, surlignages, étiquettes et marque-pages de deux appareils. Tes fichiers restent sur ton appareil : rien n’est envoyé au serveur.</p>
+  </header>
+
+  <form id="form">
+    <div class="slots">
+      <label class="slot" data-slot="0">
+        <input type="file" aria-describedby="error">
+        <span class="slot-title">Première sauvegarde</span>
+        <span class="slot-info">Choisir un fichier .jwlibrary</span>
+      </label>
+      <label class="slot" data-slot="1">
+        <input type="file" aria-describedby="error">
+        <span class="slot-title">Deuxième sauvegarde</span>
+        <span class="slot-info">Choisir un fichier .jwlibrary</span>
+      </label>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <button id="go" type="submit" disabled>Fusionner</button>
+    <p id="status" role="status"></p>
+  </form>
+
+  <section id="result" tabindex="-1" hidden>
+    <h2>Ta sauvegarde fusionnée est prête</h2>
+    <dl id="totals"></dl>
+    <p id="added"></p>
+    <div class="actions">
+      <a id="download" class="button">Télécharger</a>
+      <button id="share" type="button" class="secondary" hidden>Partager</button>
+    </div>
+    <details id="conflicts" hidden>
+      <summary></summary>
+      <p>Voici ce qui n’a pas été gardé. Recopie ce dont tu as besoin.</p>
+      <pre id="report"></pre>
+    </details>
+    <p class="warning"><strong>Avant de restaurer :</strong> la restauration remplace toutes les données de l’appareil. Garde tes deux sauvegardes d’origine.</p>
+  </section>
+
+  <section class="help">
+    <details>
+      <summary>Créer et restaurer une sauvegarde</summary>
+      <p>Dans JW Library, ouvre l’écran Étude personnelle, puis le menu de sauvegarde. Choisis « Créer une sauvegarde » sur chaque appareil, puis réunis les deux fichiers ici. Pour finir, choisis « Restaurer une sauvegarde » avec le fichier fusionné, sur chaque appareil.</p>
+    </details>
+    <details>
+      <summary>Que se passe-t-il en cas de conflit ?</summary>
+      <ul>
+        <li>Une note modifiée des deux côtés : la version la plus récente est gardée. Si les dates ne permettent pas de trancher, c’est celle de la sauvegarde la plus récente.</li>
+        <li>Deux surlignages qui se chevauchent : celui de la sauvegarde la plus récente est gardé, l’autre ne couvre que le reste du passage.</li>
+        <li>Un champ rempli différemment : la réponse de la sauvegarde la plus récente est gardée.</li>
+        <li>Un élément supprimé sur un seul appareil réapparaît.</li>
+      </ul>
+    </details>
+  </section>
+  <footer>Outil personnel, non officiel, sans lien avec les éditeurs de JW Library.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

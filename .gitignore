@@ -1,6 +1,13 @@
-# Bases SQLite : elles contiennent des notes personnelles
+# Sauvegardes et bases : elles contiennent des notes personnelles
+*.jwlibrary
+*.rapport.txt
 *.db
 *.sqlite*
+uploads/
+
+# Pyodide, à installer avec les commandes du README
+site/pyodide/
+pyodide-*.tgz
 
 # Python
 __pycache__/
